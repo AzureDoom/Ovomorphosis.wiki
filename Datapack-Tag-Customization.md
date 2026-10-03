@@ -1,5 +1,3 @@
-# Datapack Tag Customization
-
 Ovomorphosis uses Minecraft's built-in **datapack tag system** to control a number of behaviors, including:
 
 - Which entities can become standard Xenomorph hosts
