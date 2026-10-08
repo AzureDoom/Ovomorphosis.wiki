@@ -117,7 +117,7 @@ Expressions are strings, not raw JSON numbers. They support numbers, the variabl
 
 ```json
 {
-  "entities": ["minecraft:villager", "minecraft:wandering_trader"],
+  "entities": ["minecraft:villager", "minecraft:wandering_trader", "minecraft:evoker", "minecraft:illusioner", "minecraft:pillager", "minecraft:vindicator", "minecraft:witch", "minecraft:zombie_villager"],
   "size": [8, 10, 8],
   "position": [-4, 24, -4],
   "pivot": [0, 24, 0],
@@ -126,11 +126,9 @@ Expressions are strings, not raw JSON numbers. They support numbers, the variabl
 }
 ```
 
-Villagers and wandering traders sit the facehugger 0.2 blocks further back than other hosts. Illagers, witches, and zombie villagers share the same head shape but use plain `size_z`, so they live in a separate built-in file, `villager_head.json`.
+All villager-shaped heads share one entry. The facehugger sits 0.2 blocks further back than the plain `size_z` default so it hugs the face instead of floating off the nose.
 
-### Tuning a built-in entry
-
-To push the facehugger further forward on hoglins and zoglins, override `data/ovomorphosis/ovomorphosis_head_data/hoglin.json` with:
+### Hoglin (built-in, tuned with literals)
 
 ```json
 {
@@ -138,8 +136,25 @@ To push the facehugger further forward on hoglins and zoglins, override `data/ov
   "size": [14, 6, 19],
   "position": [-7, 21, -24],
   "pivot": [0, 22, -5],
+  "vertical_offset": "-0.8",
+  "face_offset": "1.25"
+}
+```
+
+Hosts with long or angled heads (hoglin, camel, llama, horse, ravager) are tuned with plain numbers instead of expressions. Literals are fine whenever an offset doesn't need to scale with head or facehugger size.
+
+### Tuning a built-in entry
+
+To move the facehugger slightly further forward on cows and mooshrooms, override `data/ovomorphosis/ovomorphosis_head_data/cow.json` with:
+
+```json
+{
+  "entities": ["minecraft:cow", "minecraft:mooshroom"],
+  "size": [8, 8, 6],
+  "position": [-4, 16, -14],
+  "pivot": [0, 20, -8],
   "vertical_offset": "-size_y / 2",
-  "face_offset": "size_z + parasite_height"
+  "face_offset": "size_z + 0.1"
 }
 ```
 
@@ -164,29 +179,27 @@ If the other mod isn't installed, the entry is skipped with a warning and nothin
 
 ## Built-in entries
 
-Every built-in entry uses `"vertical_offset": "-size_y / 2"`. All use `"face_offset": "size_z"` except `villager.json`, which uses `"size_z - 0.2"`.
-
-| File | Entities | `size` | `position` | `pivot` |
-|---|---|---|---|---|
-| `camel.json` | camel | `[7, 8, 19]` | `[-3.5, 22, -24]` | `[0, 23, -9]` |
-| `cow.json` | cow, mooshroom | `[8, 8, 6]` | `[-4, 16, -14]` | `[0, 20, -8]` |
-| `dolphin.json` | dolphin | `[2, 2, 4]` | `[-1, 0, -13]` | `[0, 0, -3]` |
-| `fox.json` | fox | `[8, 6, 6]` | `[-4, 3.5, -8]` | `[1, 7.5, -3]` |
-| `goat.json` | goat | `[5, 7, 10]` | `[-3, 16, -14]` | `[-0.5, 10, 0]` |
-| `hoglin.json` | hoglin, zoglin | `[14, 6, 19]` | `[-7, 21, -24]` | `[0, 22, -5]` |
-| `horse.json` | horse, donkey, mule | `[6, 5, 7]` | `[-3, 28, -11]` | `[0, 22, -9]` |
-| `llama.json` | llama, trader llama | `[4, 4, 9]` | `[-2, 27, -16]` | `[0, 17, -11]` |
-| `panda.json` | panda | `[13, 10, 9]` | `[-6.5, 7.5, -21]` | `[0, 12.5, -17]` |
-| `pig.json` | pig | `[8, 8, 8]` | `[-4, 8, -14]` | `[0, 12, -6]` |
-| `piglin.json` | piglin, piglin brute | `[10, 8, 8]` | `[-5, 24, -4]` | `[0, 24, 0]` |
-| `player.json` | player | `[8, 8, 8]` | `[-4, 24, -4]` | `[0, 24, 0]` |
-| `polar_bear.json` | polar bear | `[7, 7, 7]` | `[-3.5, 10, -19]` | `[0, 14, -19]` |
-| `ravager.json` | ravager | `[16, 20, 16]` | `[-8, 14, -24]` | `[0, 14, -12.5]` |
-| `sheep.json` | sheep | `[6, 6, 8]` | `[-3, 16, -14]` | `[0, 18, -8]` |
-| `sniffer.json` | sniffer | `[13, 18, 11]` | `[-6.5, 5, -31]` | `[0, 12.5, -19.5]` |
-| `villager.json` | villager, wandering trader | `[8, 10, 8]` | `[-4, 24, -4]` | `[0, 24, 0]` |
-| `villager_head.json` | evoker, illusioner, pillager, vindicator, witch, zombie villager | `[8, 10, 8]` | `[-4, 24, -4]` | `[0, 24, 0]` |
-| `wolf.json` | wolf | `[6, 6, 4]` | `[-3, 7.5, -9]` | `[1, 10.5, -7]` |
+| File | Entities | `size` | `position` | `pivot` | `vertical_offset` | `face_offset` |
+|---|---|---|---|---|---|---|
+| `camel.json` | camel | `[7, 8, 19]` | `[-3.5, 22, -24]` | `[0, 23, -9]` | `0.8` | `1.31` |
+| `cow.json` | cow, mooshroom | `[8, 8, 6]` | `[-4, 16, -14]` | `[0, 20, -8]` | `-size_y / 2` | `size_z` |
+| `dolphin.json` | dolphin | `[2, 2, 4]` | `[-1, 0, -13]` | `[0, 0, -3]` | `-size_y / 2` | `size_z` |
+| `donkey.json` | donkey, mule | `[6, 5, 7]` | `[-3, 28, -11]` | `[0, 22, -9]` | `-size_y / 2` | `size_z + 0.2` |
+| `fox.json` | fox | `[8, 6, 6]` | `[-4, 3.5, -8]` | `[1, 7.5, -3]` | `-size_y / 2` | `size_z` |
+| `goat.json` | goat | `[5, 7, 10]` | `[-3, 16, -14]` | `[-0.5, 10, 0]` | `size_y / 2` | `size_z * 1.4` |
+| `hoglin.json` | hoglin, zoglin | `[14, 6, 19]` | `[-7, 21, -24]` | `[0, 22, -5]` | `-0.8` | `1.25` |
+| `horse.json` | horse | `[6, 5, 7]` | `[-3, 28, -11]` | `[0, 22, -9]` | `0.05` | `0.95` |
+| `llama.json` | llama, trader llama | `[4, 4, 9]` | `[-2, 27, -16]` | `[0, 17, -11]` | `0.4` | `0.3` |
+| `panda.json` | panda | `[13, 10, 9]` | `[-6.5, 7.5, -21]` | `[0, 12.5, -17]` | `-size_y / 2` | `size_z - 0.2` |
+| `pig.json` | pig | `[8, 8, 8]` | `[-4, 8, -14]` | `[0, 12, -6]` | `-size_y / 2` | `size_z` |
+| `piglin.json` | piglin, piglin brute | `[10, 8, 8]` | `[-5, 24, -4]` | `[0, 24, 0]` | `-size_y / 2` | `size_z - 0.2` |
+| `player.json` | player | `[8, 8, 8]` | `[-4, 24, -4]` | `[0, 24, 0]` | `-size_y / 2` | `size_z` |
+| `polar_bear.json` | polar bear | `[7, 7, 7]` | `[-3.5, 10, -19]` | `[0, 14, -19]` | `-size_y / 2` | `size_z` |
+| `ravager.json` | ravager | `[16, 20, 16]` | `[-8, 14, -24]` | `[0, 14, -12.5]` | `0.15` | `1.05` |
+| `sheep.json` | sheep | `[6, 6, 8]` | `[-3, 16, -14]` | `[0, 18, -8]` | `-size_y / 2` | `size_z` |
+| `sniffer.json` | sniffer | `[13, 18, 11]` | `[-6.5, 5, -31]` | `[0, 12.5, -19.5]` | `-size_y / 2` | `size_z + 0.7` |
+| `villager.json` | villager, wandering trader, evoker, illusioner, pillager, vindicator, witch, zombie villager | `[8, 10, 8]` | `[-4, 24, -4]` | `[0, 24, 0]` | `-size_y / 2` | `size_z - 0.2` |
+| `wolf.json` | wolf | `[6, 6, 4]` | `[-3, 7.5, -9]` | `[1, 10.5, -7]` | `-size_y / 2` | `size_z` |
 
 ## Overriding built-in entries
 
